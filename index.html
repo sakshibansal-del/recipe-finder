@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recipe Finder</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>🍽️ Recipe Finder</h1>
+        <div class="tabs">
+            <button class="tab-btn active" data-tab="search">🔍 Search</button>
+            <button class="tab-btn" data-tab="favourites">❤️ Favourites</button>
+            <button class="tab-btn" data-tab="planner">📅 Meal Planner</button>
+            <button class="tab-btn" data-tab="shopping">🛒 Shopping List</button>
+            <button class="tab-btn" data-tab="recent">🕒 Recent Views</button>
+        </div>
+        <div class="tab-content active" id="search">
+           <div class="search-box">
+    <input type="text" id="searchInput" placeholder="Enter ingredient or dish name" />
+    <select id="cuisineSelect">
+        <option value="">All Cuisines</option>
+        <option value="Indian">Indian</option>
+        <option value="Italian">Italian</option>
+        <option value="Mexican">Mexican</option>
+        <option value="Chinese">Chinese</option>
+        <option value="Japanese">Japanese</option>
+        <option value="French">French</option>
+        <option value="British">British</option>
+        <option value="American">American</option>
+        <option value="Thai">Thai</option>
+    </select>
+    <button id="searchBtn">Search</button>
+    <p class="error" id="searchError"></p>
+</div>
+            <div class="loading" id="searchLoading">Searching...</div>
+            <div class="card-grid" id="searchResults"></div>
+        </div>
+
+        <div class="tab-content" id="favourites">
+            <h2>Your Favourite Recipes</h2>
+            <div class="card-grid" id="favResults"></div>
+            <p class="empty-msg" id="favEmpty">No favourites yet. Start adding some!</p>
+        </div>
+
+        <div class="tab-content" id="planner">
+            <h2>Weekly Meal Plan</h2>
+            <div class="planner-grid" id="plannerDays"></div>
+        </div>
+
+        <div class="tab-content" id="shopping">
+            <h2>Shopping List</h2>
+            <div class="add-item">
+                <input type="text" id="shopInput" placeholder="Add ingredient..." />
+                <button id="addShopBtn">Add</button>
+                <p class="error" id="shopError"></p>
+            </div>
+            <ul class="shop-list" id="shopList"></ul>
+            <button class="clear-btn" id="clearShopBtn">Clear All</button>
+        </div>
+
+        <div class="tab-content" id="recent">
+            <h2>Recently Viewed</h2>
+            <div class="card-grid" id="recentResults"></div>
+            <p class="empty-msg" id="recentEmpty">No recent views yet.</p>
+            <button class="clear-btn" id="clearRecentBtn">Clear History</button>
+        </div>
+    </div>
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal-content" id="modalContent"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
